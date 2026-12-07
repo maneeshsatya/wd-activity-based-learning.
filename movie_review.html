@@ -1,78 +1,303 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CineReview Portal</title>
-    <style>
-        body {
-            background: #141414;
-            color: white;
-            font-family: Arial;
-            margin: 0;
-        }
-        header {
-            background: #222;
-            color: red;
-            text-align: center;
-            padding: 20px;
-        }
-        .container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-            padding: 30px;
-        }
-        .movie {
-            background: #222;
-            width: 280px;
-            padding: 20px;
-            border-radius: 10px;
-        }
-        .poster {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 5px;
-        }
-        h3 { color: white; }
-        .genre { color: red; }
-        .rating { color: gold; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maneesh | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f4f6f8;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 15px 0;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      color: #3498db;
+    }
+
+    .hero {
+      background-color: #fff;
+      padding: 60px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .hero-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .hero-text h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #3498db;
+      color: #fff;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    .btn:hover {
+      background-color: #2980b9;
+    }
+
+    .profile-box img {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #2c3e50;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .profile-box img:hover {
+      transform: scale(1.05);
+      border-color: #3498db;
+    }
+
+    .projects {
+      padding: 50px 0;
+    }
+
+    .projects h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #2c3e50;
+    }
+
+    .project-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      width: calc(33.333% - 14px);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .img-container {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .card:hover .img-container img {
+      transform: scale(1.08);
+      opacity: 0.9;
+    }
+
+    .card-info {
+      padding: 15px;
+    }
+
+    .card-info h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .card-info p {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .card-info a {
+      color: #3498db;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .card-info a:hover {
+      text-decoration: underline;
+    }
+
+    .contact {
+      background-color: #fff;
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid #ddd;
+    }
+
+    .contact h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    .contact p {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background-color: #2c3e50;
+      color: #fff;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-flex {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>CineReview Portal</h1>
-    </header>
-
-    <div class="container">
-
-        <div class="movie">
-            <img class="poster" src="https://akm-img-a-in.tosshub.com/indiatoday/images/story/202404/kalki-2898-ad-poster-272528593-16x9_0.jpg?VersionId=37UEmeCjdsTPqMk6rJnUiXDZlI9tDYMI&size=690:388" alt="Movie 1">
-            <h3>Cybernetic Dawn</h3>
-            <p class="genre">Action / Sci-Fi</p>
-            <p>A sci-fi story about fuature.</p>
-            <p class="rating"> 4.5 / 5</p>
-        </div>
-
-        <div class="movie">
-            <img class="poster" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTReFq39WFOge-RUhu1OfkQCSsjSK1p7nbjzsaFjWjZ-YTnr7Lf4iDZhbI&s=10" alt="Movie 2">
-            <h3>The Hidden Realm</h3>
-            <p class="genre">Action / mass movie</p>
-            <p>konw about strong person.</p>
-            <p class="rating">4.2 / 5</p>
-        </div>
-
-        <div class="movie">
-            <img class="poster" src="https://images.moneycontrol.com/static-mcnews/2026/07/20260716060251_prabhasfauzi.png" alt="Movie 3">
-            <h3>Echoes of Time</h3>
-            <p class="genre">Drama / action</p>
-            <p>A story about choices, consequences and time loops.</p>
-            <p class="rating">4.8 / 5</p>
-        </div>
-
+  <header>
+    <div class="container nav-flex">
+      <h1 class="logo">Maneesh.dev</h1>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
+  </header>
+
+  <section id="about" class="hero">
+    <div class="container hero-flex">
+      <div class="hero-text">
+        <h2>Hi, I'm Maneesh</h2>
+        <p>I am a Computer Science student learning web development. I enjoy building simple websites and solving coding problems.</p>
+        <a href="#projects" class="btn">View My Work</a>
+      </div>
+      
+      <div class="profile-box">
+    
+        <img src="https://unsplash.com" alt="Maneesh Profile Photo">
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <div class="container">
+      <h2>My Projects</h2>
+      <div class="project-grid">
+        
+        <div class="card">
+          <div class="img-container">
+        
+            <img src="https://unsplash.com" alt="Calculator App">
+          </div>
+          <div class="card-info">
+            <h3>Calculator App</h3>
+            <p>A basic calculator built using HTML, CSS, and JavaScript for my web dev class.</p>
+            <a href="#">View Code</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="img-container">
+        
+            <img src="https://unsplash.com" alt="To-Do List">
+          </div>
+          <div class="card-info">
+            <h3>To-Do List</h3>
+            <p>A simple task manager where you can add and delete your daily homework tasks.</p>
+            <a href="#">View Code</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="img-container">
+            
+            <img src="https://unsplash.com" alt="Weather Page">
+          </div>
+          <div class="card-info">
+            <h3>Weather Page</h3>
+            <p>Displays current temperature and weather conditions using a free weather API.</p>
+            <a href="#">View Code</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <p>Feel free to reach out if you want to collaborate on a project!</p>
+      <p><strong>Email:</strong> maneesh.student@example.com</p>
+      <p><strong>GitHub:</strong> https://github.com</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Maneesh. Built with HTML & CSS.</p>
+  </footer>
 
 </body>
 </html>
-
