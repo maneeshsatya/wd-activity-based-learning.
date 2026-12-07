@@ -9,9 +9,7 @@
   Case Study: [Portfolio / Shopping / Login]
 
 ### Selected Case Studies (3):
-1.  **Case Study 1 - Personal Portfolio Website** (No.1)
-2.  **Case Study 6 - Online Shopping Website** (No.6)
-3.  **Case Study 28 - User Registration & Login Interface** (No.28)
+1.  **Case Study 1 - Personal Portfolio Website** 
 
 ### Tech Stack:
 - HTML5, CSS3, JavaScript
