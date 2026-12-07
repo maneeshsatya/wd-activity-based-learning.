@@ -19,9 +19,6 @@
 
 ### Files:
 - `portfolio.html` - Personal Portfolio
-- `shopping.html` - Online Shopping
-- `login.html` - Registration & Login
-- `README.md` - This file
 
 ### How to Run:
 Open any .html file in browser.
